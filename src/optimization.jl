@@ -34,7 +34,13 @@ This method uploads one or more `OptimizationExperiment`s to the server and laun
 * `entdim::Int`: entanglement dimension used to control circuit pre-compression (default: 16, range: 4–64)
 * `mpscutoff::Float64`: singular value truncation cutoff for MPS simulation. Smaller values give higher accuracy at increased cost. (default: up to remote)
 * `fuse::Bool`: whether to fuse gates prior to simulation (default: remote service decides)
-* `reorderqubits::Bool`: whether to reorder qubits for improved simulation performance (default: remote service decides)
+* `reorderqubits::Union{Bool, Symbol, String}`: whether to reorder qubits for improved simulation performance, or the reordering method (default: remote service decides)
+* `reorderqubits_seed::Integer`: independent seed for the qubit reordering RNG (default: `nothing`, uses main seed)
+* `remove_swaps::Bool`: whether to remove SWAP gates while permuting the qubits (default: remote service decides)
+* `canonicaldecompose::Bool`: whether to decompose the circuit into GateU and GateCX (default: remote service decides)
+* `mpsmethod::Symbol`: MPO application method for MPS: `:dmpo`, `:vmpoa` or `:vmpob` (default: remote service decides)
+* `mpotraversal::Symbol`: MPO compression traversal: `:sequential`, `:bfs` or `:frontierpack` (default: remote service decides)
+* `streaming::Bool`: whether to use the streaming MPS simulator (default: remote service decides)
 * `seed::Int`: random seed for reproducibility (default: random)
 * `force::Bool`: force dimension parameters (default: false)
 * `history::Bool`: whether to return the full optimization history (default: false)
@@ -50,7 +56,13 @@ function optimize(
     entdim::Union{Nothing, Integer}=nothing,
     mpscutoff::Union{Nothing, Real}=nothing,
     fuse::Union{Nothing, Bool}=nothing,
-    reorderqubits::Union{Nothing, Bool}=nothing,
+    reorderqubits::Union{Nothing, Bool, Symbol, String}=nothing,
+    reorderqubits_seed::Union{Nothing, Integer}=nothing,
+    remove_swaps::Union{Nothing, Bool}=nothing,
+    canonicaldecompose::Union{Nothing, Bool}=nothing,
+    mpsmethod::Union{Nothing, Symbol}=nothing,
+    mpotraversal::Union{Nothing, Symbol}=nothing,
+    streaming::Union{Nothing, Bool}=nothing,
     force::Bool=false,
     seed::Int=rand(0:typemax(Int)),
     history::Bool=false,
@@ -89,13 +101,17 @@ function optimize(
         "history" => history,
     )
 
-    if !isnothing(fuse)
-        pars["fuse"] = fuse
-    end
-
-    if !isnothing(reorderqubits)
-        pars["reorderQubits"] = reorderqubits
-    end
+    _setexecopts!(
+        pars;
+        mpsmethod,
+        mpotraversal,
+        streaming,
+        remove_swaps,
+        canonicaldecompose,
+        fuse,
+        reorderqubits,
+        reorderqubits_seed,
+    )
 
     _setmpsdims!(pars, algorithm, bonddim, entdim, mpscutoff; force=force)
 

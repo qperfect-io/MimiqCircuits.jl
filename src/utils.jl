@@ -83,6 +83,49 @@ function _setmpsdims!(pars, algorithm, bonddim, entdim, mpscutoff; force=false)
     return pars
 end
 
+const MPS_METHODS = (:vmpoa, :vmpob, :dmpo)
+const MPO_TRAVERSALS = (:sequential, :bfs, :frontierpack)
+
+# Optional execution options shared by `submit` and `optimize`; `nothing` lets
+# the remote service decide.
+function _setexecopts!(
+    pars;
+    mpsmethod=nothing,
+    mpotraversal=nothing,
+    streaming=nothing,
+    remove_swaps=nothing,
+    canonicaldecompose=nothing,
+    fuse=nothing,
+    reorderqubits=nothing,
+    reorderqubits_seed=nothing,
+)
+    if !isnothing(mpsmethod)
+        Symbol(mpsmethod) in MPS_METHODS ||
+            throw(ArgumentError("Unknown MPS method: $mpsmethod. Valid: $(MPS_METHODS)"))
+        pars["mpsMethod"] = Symbol(mpsmethod)
+    end
+
+    if !isnothing(mpotraversal)
+        Symbol(mpotraversal) in MPO_TRAVERSALS || throw(
+            ArgumentError("Unknown MPO traversal method: $mpotraversal. Valid: $(MPO_TRAVERSALS)"),
+        )
+        pars["mpoTraversal"] = Symbol(mpotraversal)
+    end
+
+    for (key, val) in (
+        "streaming" => streaming,
+        "removeSwaps" => remove_swaps,
+        "canonicalDecompose" => canonicaldecompose,
+        "fuse" => fuse,
+        "reorderQubits" => reorderqubits,
+        "reorderQubitsSeed" => reorderqubits_seed,
+    )
+        isnothing(val) || (pars[key] = val)
+    end
+
+    return pars
+end
+
 function _gettimelimit(conn::MimiqConnection)
     limits = fetch(conn.userlimits_channel)
 

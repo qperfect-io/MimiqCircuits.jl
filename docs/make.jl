@@ -29,7 +29,9 @@ if !haskey(ENV, "MIMIQOUTPUTFORMAT") || ENV["MIMIQOUTPUTFORMAT"] == "HTML"
         repolink="https://github.com/qperfect-io/MimiqCircuits.jl",
         prettyurls=get(ENV, "CI", nothing) == "true",
         footer="Copyright 2021-$(year(now())) QPerfect. All rights reserved.",
-        assets=String[],
+        # The logo already names the package.
+        sidebar_sitename=false,
+        assets=["assets/mimiq/fonts.css", "assets/mimiq/documenter.css"],
     )
 elseif ENV["MIMIQOUTPUTFORMAT"] == "PDF"
     using tectonic_jll: tectonic

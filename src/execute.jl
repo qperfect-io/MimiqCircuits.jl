@@ -44,7 +44,7 @@ Optionally amplitudes corresponding to few selected bit states (or bitstrings) c
 * `reorderqubits_seed::Union{Nothing, Integer}`: independent seed for the qubit reordering RNG, allowing reproducible reordering independently of the simulation seed. (default: `nothing`, uses main seed)
 * `seed::Int`: a seed for running the simulation (default: random seed)
 * `mpsmethod::Symbol`: method to use for MPO application in MPS simulations. Can be `:dmpo` for direct application or `:vmpoa`/`:vmpob` for variational search. (default: up to remote)
-* `mpotraversal::Symbol`: method to traverse the circuit while compressing it into MPOs. Can be `:sequential` (default) or `:bfs` (Breadth-First Search). (default: up to remote)
+* `mpotraversal::Symbol`: method to traverse the circuit while compressing it into MPOs. Can be `:sequential` (default), `:bfs` (Breadth-First Search) or `:frontierpack` (packs independent ready gates into the open MPO; good for brickwork circuits). (default: up to remote)
 * `streaming::Bool`: whether or not to use the streaming simulator (default: `false`)
 
 """
@@ -278,45 +278,17 @@ function submit(
 
 
 
-    if !isnothing(mpsmethod)
-        if mpsmethod in (:vmpoa, :vmpob, :dmpo)
-            pars["mpsMethod"] = mpsmethod
-        else
-            throw(ArgumentError("Unknown MPS method: $mpsmethod"))
-        end
-    end
-
-    if !isnothing(mpotraversal)
-        if mpotraversal in (:sequential, :bfs)
-            pars["mpoTraversal"] = mpotraversal
-        else
-            throw(ArgumentError("Unknown MPO traversal method: $mpotraversal"))
-        end
-    end
-
-    if !isnothing(remove_swaps)
-        pars["removeSwaps"] = remove_swaps
-    end
-
-    if !isnothing(canonicaldecompose)
-        pars["canonicalDecompose"] = canonicaldecompose
-    end
-
-    if !isnothing(fuse)
-        pars["fuse"] = fuse
-    end
-
-    if !isnothing(reorderqubits)
-        pars["reorderQubits"] = reorderqubits
-    end
-
-    if !isnothing(reorderqubits_seed)
-        pars["reorderQubitsSeed"] = reorderqubits_seed
-    end
-
-    if !isnothing(streaming)
-        pars["streaming"] = streaming
-    end
+    _setexecopts!(
+        pars;
+        mpsmethod,
+        mpotraversal,
+        streaming,
+        remove_swaps,
+        canonicaldecompose,
+        fuse,
+        reorderqubits,
+        reorderqubits_seed,
+    )
 
     pars["circuits"] = Dict{String, Any}[]
     circuitspath = String[]

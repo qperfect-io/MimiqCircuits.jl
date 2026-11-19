@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.27.0] — 2026-11-19
+
+`MimiqCircuits` re-exports `MimiqCircuitsBase` 0.28: see its changelog for ancillas in decompositions, `BlockDecl`, the `PolynomialOracle` decomposition and wire format 1.4.0. A circuit that uses a `BlockCall` or ancilla annotations can only be submitted to an executor that reads wire format 1.4.0.
+
+### Added
+- `optimize` accepts `mpsmethod`, `mpotraversal`, `streaming`, `remove_swaps`, `canonicaldecompose` and `reorderqubits_seed`, as `submit` does, and its `reorderqubits` takes a reordering method name as well as a `Bool`. The executor must support them: an older executor ignores `mpotraversal` and `streaming` in optimization requests.
+- `submit` and `optimize` accept `mpotraversal=:frontierpack`.
+
+### Build
+- Require `MimiqCircuitsBase` 0.28.
+
+### Docs
+- The documentation uses the MIMIQ v4 brand: the new logo, the QPerfect colours in light and dark mode, and the brand fonts, served with the docs.
+
 ## [0.26.1] — 2026-11-01
 
 ### Changed

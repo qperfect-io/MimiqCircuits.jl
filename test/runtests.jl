@@ -45,6 +45,29 @@ using MimiqCircuitsBase
         @test hasmethod(MimiqCircuits._gettimelimit, Tuple{PlanqkConnection})
     end
 
+    @testset "execution options" begin
+        # `submit` and `optimize` share these options. `nothing` leaves the
+        # choice to the server, so the key is not sent at all.
+        @test isempty(MimiqCircuits._setexecopts!(Dict{String, Any}()))
+
+        pars = MimiqCircuits._setexecopts!(
+            Dict{String, Any}();
+            mpsmethod=:dmpo,
+            mpotraversal="frontierpack",
+            streaming=false,
+            reorderqubits=:greedy,
+        )
+        @test pars == Dict(
+            "mpsMethod" => :dmpo,
+            "mpoTraversal" => :frontierpack,
+            "streaming" => false,
+            "reorderQubits" => :greedy,
+        )
+
+        @test_throws ArgumentError MimiqCircuits._setexecopts!(Dict(); mpsmethod=:zipup)
+        @test_throws ArgumentError MimiqCircuits._setexecopts!(Dict(); mpotraversal=:dfs)
+    end
+
     @testset "wire format" begin
         # MimiqCircuits must see the same WIRE_FORMAT_VERSION as
         # MimiqCircuitsBase; a drift here means the re-export chain is
