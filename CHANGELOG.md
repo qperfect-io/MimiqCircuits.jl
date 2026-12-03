@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.28.0] — 2026-12-03
+
+`MimiqCircuits` re-exports `MimiqCircuitsBase` 0.29: see its changelog for circuit mapping (`map_circuit`, `MappingTarget`) and the `RXRZCZBasis` and `RXRYCZBasis` decomposition bases.
+
+### Build
+- Require `MimiqCircuitsBase` 0.29.
+
+### Docs
+- New "Circuit Mapping" manual page and API reference for `map_circuit`, `MappingTarget`, `MappingResult`, `check_mapped` and the target constructors.
+- The decomposition manual lists `RXRZCZBasis` and `RXRYCZBasis`, and the API reference documents them and the ancilla helpers (`ancillas`, `check_ancillas`, `merge_ancilla_windows`).
+- The special operations manual and API reference cover `BlockDecl`, `BlockCall` and `@blockdecl`.
+
 ## [0.27.0] — 2026-11-19
 
 `MimiqCircuits` re-exports `MimiqCircuitsBase` 0.28: see its changelog for ancillas in decompositions, `BlockDecl`, the `PolynomialOracle` decomposition and wire format 1.4.0. A circuit that uses a `BlockCall` or ancilla annotations can only be submitted to an executor that reads wire format 1.4.0.

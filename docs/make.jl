@@ -78,6 +78,7 @@ pages = Any[
                 "Simplifications" => "manual/compilation/simplifications.md",
                 "Rewrites and Decompositions" => "manual/compilation/decompositions.md",
                 "Pauli-based Computation" => "manual/compilation/pauli_based.md",
+                "Circuit Mapping" => "manual/compilation/mapping.md",
                 "Custom Decompositions" => "manual/compilation/custom_decompositions.md",
             ],
         ],
@@ -106,6 +107,7 @@ pages = Any[
             "library/mimiqcircuitsbase/results.md",
             "library/mimiqcircuitsbase/simplifications.md",
             "library/mimiqcircuitsbase/decompositions.md",
+            "library/mimiqcircuitsbase/mapping.md",
             "library/mimiqcircuitsbase/aliases.md"
         ],
         "Internals" => "library/internals.md",

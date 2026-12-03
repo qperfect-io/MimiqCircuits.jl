@@ -10,6 +10,7 @@ Pages = [
     "decomposition/basis/canonical.jl",
     "decomposition/basis/clifford_t.jl",
     "decomposition/basis/openqasm.jl",
+    "decomposition/basis/rotation_cz.jl",
     "decomposition/basis/stim.jl",
     "decomposition/rules/canonical.jl",
     "decomposition/rules/gridsynth/gridsynth.jl",
@@ -22,6 +23,14 @@ Pages = [
     "decomposition/rules/flatten_containers.jl",
     "decomposition/basis/rule.jl",
 ]
+```
+
+## Ancillas
+
+```@autodocs
+Modules = [MimiqCircuitsBase]
+Private = false
+Pages = ["circuit/ancillas.jl"]
 ```
 
 ## Pauli-based computation

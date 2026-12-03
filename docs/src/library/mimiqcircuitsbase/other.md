@@ -13,7 +13,7 @@ Pages   = ["custom.jl", "operations/gates/customdiagonal.jl", "operations/operat
 ```@autodocs
 Modules = [MimiqCircuitsBase]
 Private = false
-Pages   = ["gatedecl.jl", "operations/block.jl"]
+Pages   = ["gatedecl.jl", "blockdecl.jl", "operations/block.jl"]
 ```
 
 ## Non-unitary operations

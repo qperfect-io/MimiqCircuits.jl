@@ -58,6 +58,8 @@ MIMIQ includes several built-in decomposition bases:
 | [`QASMBasis`](@ref) | Targets the OpenQASM 2.0 gate library (`qelib1.inc`). |
 | [`CliffordTBasis`](@ref) | Decomposes to the Clifford+T universal gate set: the operations of `StimBasis` plus T and T†. |
 | [`StimBasis`](@ref) | Targets the operations of the Stim stabilizer simulator (version 1.16): Clifford gates, Pauli-basis and Pauli-product measurements, Pauli noise, and Paulis conditioned on one measured bit. |
+| [`RXRZCZBasis`](@ref) | Targets `GateRX`, `GateRZ` and `GateCZ`. Rotations keep any angle, symbolic ones included; global phases are dropped. |
+| [`RXRYCZBasis`](@ref) | Targets `GateRX`, `GateRY` and `GateCZ`, like `RXRZCZBasis`. |
 | [`FlattenedBasis`](@ref) | Flattens all container operations (blocks, calls) while preserving gates. |
 
 ```julia

@@ -131,6 +131,34 @@ length(b)  # Number of instructions in the block
 b[1]       # First instruction in the block
 ```
 
+### Block Declarations
+
+A [`Block`](@ref) has fixed parameters. To reuse the same block with different
+angles, declare it with [`@blockdecl`](@ref) (or [`BlockDecl`](@ref)). Like a gate
+declaration it takes symbolic arguments, but its body can hold any instruction:
+measurements, resets, noise, classical operations and conditionals.
+
+```@example special_op
+# `θ` is the argument; `c=1` is the first bit the block writes to.
+@blockdecl syndrome(θ) begin
+    @on GateRX(θ) q=1
+    @on GateCX() q=(1, 2)
+    @on Measure() q=2 c=1
+end
+
+# Each call fixes the angle and picks the qubits and bits it acts on.
+circuit = Circuit()
+push!(circuit, syndrome(0.1), 1, 2, 1)
+push!(circuit, syndrome(0.2), 3, 4, 2)
+```
+
+Every call refers to the same declaration, so a block used many times is stored
+and serialized only once. [`decompose_step`](@ref) expands the calls:
+
+```@example special_op
+decompose_step(circuit)
+```
+
 ### When to use Blocks vs Gate Declarations
 
 Use Blocks when you want to:
@@ -138,6 +166,7 @@ Use Blocks when you want to:
 - Group instructions together for organization
 - Reuse a sequence of operations multiple times
 - Apply a group of operations to different sets of qubits
+- Reuse a parametric group of non-unitary operations, with [`@blockdecl`](@ref)
 
 Use Gate Declarations when you want to:
 
